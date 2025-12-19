@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Competition List</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 10px;
+}
+
+/* TABLE STYLES */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+th {
+    background-color: #f2f2f2;
+}
+
+/* ID NO clickable */
+.id-no {
+    color: blue;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* FULL SCREEN OVERLAY */
+#fullscreenID {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #000;
+    color: #fff;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* BIG ID TEXT */
+#fullscreenID h1 {
+    font-size: 300px;
+}
+
+/* ❌ CLOSE ICON */
+#closeIcon {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    font-size: 40px;
+    cursor: pointer;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Competition Final List – SOLO SUB JUNIORS</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID No</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td class="id-no" onclick="openID('SJ1')">SJ1</td></tr>
+        <tr><td class="id-no" onclick="openID('SJ7')">SJ7</td></tr>
+        <tr><td class="id-no" onclick="openID('SJ8')">SJ8</td></tr>
+        <tr><td class="id-no" onclick="openID('SJ9')">SJ9</td></tr>
+        <tr><td class="id-no" onclick="openID('SJ6')">SJ6</td></tr>
+    </tbody>
+</table>
+
+<h2>Nrithya Mayuri - SOLO SENIORS</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID No</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td class="id-no" onclick="openID('Sr-28')">Sr-28</td></tr>
+        <tr><td class="id-no" onclick="openID('Sr-29')">Sr-29</td></tr>
+        <tr><td class="id-no" onclick="openID('Sr-41')">Sr-41</td></tr>
+    </tbody>
+</table>
+
+<h2>Nrithya Mayuri - GROUPS</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID No</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td class="id-no" onclick="openID('GPJR-46')">GPJR-46</td></tr>
+        
+    </tbody>
+</table>
+
+
+<!-- FULL SCREEN ID VIEW -->
+<div id="fullscreenID">
+    <div id="closeIcon" onclick="closeID()">✕</div>
+    <h1 id="showID"></h1>
+</div>
+
+<script>
+function openID(id) {
+    document.getElementById("showID").innerText = id;
+    document.getElementById("fullscreenID").style.display = "flex";
+}
+
+function closeID() {
+    document.getElementById("fullscreenID").style.display = "none";
+}
+</script>
+
+</body>
+</html>
